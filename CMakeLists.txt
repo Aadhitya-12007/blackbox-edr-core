@@ -22,7 +22,11 @@ function(edr_options target)
     endif()
 endfunction()
 
-add_library(edr_core STATIC src/impact_fsm.cpp src/crash_record.cpp)
+add_library(edr_core STATIC
+    src/impact_fsm.cpp
+    src/crash_record.cpp
+    src/sim_flash.cpp
+    src/journal.cpp)
 target_include_directories(edr_core PUBLIC include)
 target_compile_features(edr_core PUBLIC cxx_std_17)
 edr_options(edr_core)
@@ -43,7 +47,7 @@ if(BUILD_TESTING)
             URL_HASH SHA256=65fab701d9829d38cb77c14acdc431d2108bfdbf8979e40eb8ae567edf10b27c)
         FetchContent_MakeAvailable(googletest)
     endif()
-    add_executable(edr_tests tests/test_capture.cpp tests/test_record.cpp)
+    add_executable(edr_tests tests/test_capture.cpp tests/test_record.cpp tests/test_flash.cpp)
     target_link_libraries(edr_tests PRIVATE edr_core GTest::gtest_main)
     edr_options(edr_tests)
     include(GoogleTest)
