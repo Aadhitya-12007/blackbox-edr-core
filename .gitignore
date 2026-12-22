@@ -1,0 +1,15 @@
+/build*/
+/out/
+.venv*/
+*.py[cod]
+__pycache__/
+.pytest_cache/
+*.o
+*.obj
+*.exe
+*.edr
+*.jsonl
+.env
+.vs/
+.idea/
+.DS_Store
