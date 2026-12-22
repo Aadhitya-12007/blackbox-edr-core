@@ -2,6 +2,8 @@
 
 A C++17 automotive event data recorder that runs on a laptop. Capture an impact, interrupt a simulated flash write, then inspect the surviving record with Python. The demo uses synthetic acceleration data and runs without a board, sensor or MQTT broker.
 
+The [BlackBox-EDR hardware project](https://github.com/Aadhitya-12007/BlackBox-EDR) runs on the STM32F407 board.
+
 ## Try a power cut
 
 Use a C++17 compiler, CMake 3.20 or newer and Python 3.10 or newer. From a Linux, macOS or WSL shell, run
