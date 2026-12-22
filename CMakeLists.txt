@@ -31,6 +31,10 @@ target_include_directories(edr_core PUBLIC include)
 target_compile_features(edr_core PUBLIC cxx_std_17)
 edr_options(edr_core)
 
+add_executable(edr src/cli_main.cpp)
+target_link_libraries(edr PRIVATE edr_core)
+edr_options(edr)
+
 include(CTest)
 if(BUILD_TESTING)
     find_package(GTest 1.14 CONFIG QUIET)
